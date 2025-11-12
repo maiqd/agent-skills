@@ -1,0 +1,28 @@
+# Project Rules for Cursor AI
+
+## Code Style
+- Use 2 spaces for indentation
+- Always use semicolons in JavaScript/TypeScript
+- Prefer const over let, avoid var
+- Use meaningful variable and function names
+
+## Documentation
+- Add JSDoc comments for all public functions
+- Include examples in documentation where appropriate
+- Keep README.md up to date with any new features
+
+## Best Practices
+- Write unit tests for new features
+- Follow DRY (Don't Repeat Yourself) principle
+- Handle errors gracefully with proper error messages
+- Use async/await instead of raw promises
+
+## Git Conventions
+- Write clear, descriptive commit messages
+- Keep commits focused on a single change
+- Reference issue numbers in commits when applicable
+
+## Security
+- Never commit sensitive data (API keys, passwords, etc.)
+- Validate all user inputs
+- Use environment variables for configuration
