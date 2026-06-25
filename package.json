@@ -1,0 +1,22 @@
+{
+  "name": "cursor-command",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal agent toolkit: skills, subagents, rules, and hooks for Cursor, Claude, OpenCode, Copilot, and Codex",
+  "type": "module",
+  "scripts": {
+    "deploy": "tsx install/cli.ts --platform all --global",
+    "deploy:dry-run": "tsx install/cli.ts --platform all --global --dry-run",
+    "install:agents": "tsx install/cli.ts",
+    "platforms": "tsx install/cli.ts --list-platforms",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

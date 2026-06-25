@@ -1,0 +1,31 @@
+{
+  "name": "cursor-command",
+  "version": "0.1.0",
+  "description": "Personal agent toolkit: skills, subagents, rules, and hooks for Cursor, Claude, OpenCode, Copilot, and Codex",
+  "components": {
+    "skills": {
+      "source": "skills",
+      "description": "Agent Skills (SKILL.md per folder, agentskills.io spec)"
+    },
+    "agents": {
+      "source": "agents",
+      "description": "Subagents / custom agents (Markdown with YAML frontmatter)"
+    },
+    "commands": {
+      "source": "commands",
+      "description": "Slash commands (flat Markdown files)"
+    },
+    "rules": {
+      "source": "rules",
+      "description": "Always-on instructions (Cursor rules, Copilot instructions)"
+    },
+    "hooks": {
+      "source": "hooks",
+      "description": "Lifecycle hooks (session-start, pre-tool, etc.)"
+    },
+    "mcp": {
+      "source": "mcp",
+      "description": "MCP server configurations"
+    }
+  }
+}
