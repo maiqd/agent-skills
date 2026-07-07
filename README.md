@@ -1,50 +1,123 @@
-# cursor-command
+# agent-skills
 
-Personal toolkit for AI coding agents — skills, subagents, rules, commands, hooks, and MCP configs. One source tree, install anywhere.
+Personal toolkit for AI coding agents — skills, subagents, rules, commands, hooks, and MCP configs. Install via marketplace (like [superpowers](https://github.com/obra/superpowers)) or symlink locally.
 
-Built on the [Agent Skills](https://agentskills.io/specification) open standard. Compatible with Cursor, Claude Code, OpenCode, GitHub Copilot, Codex, and any tool that reads `.agents/skills/`.
+Built on the [Agent Skills](https://agentskills.io/specification) open standard.
+
+## Quickstart
+
+Install for your harness:
+
+- [Cursor](#cursor)
+- [Claude Code](#claude-code)
+- [GitHub Copilot CLI](#github-copilot-cli)
+- [OpenCode](#opencode)
+- [Local deploy (all platforms)](#local-deploy)
+
+## Installation
+
+### Cursor
+
+**Official marketplace** (after listing approval):
+
+```text
+/add-plugin agent-skills
+```
+
+Or search "agent-skills" in Customize → Plugins.
+
+**From this repo** (Team marketplace or direct Git URL):
+
+1. Ensure `.cursor-plugin/plugin.json` is present (it is).
+2. Submit at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish), or
+3. Team admin: import `https://github.com/maiqd/agent-skills` in Team Marketplace settings.
+
+### Claude Code
+
+**Self-hosted marketplace** (works today, no review):
+
+```bash
+/plugin marketplace add maiqd/agent-skills
+/plugin install agent-skills@agent-skills
+```
+
+**Official Anthropic marketplace** (requires curation by Anthropic):
+
+```bash
+/plugin install agent-skills@claude-plugins-official
+```
+
+Submit via Anthropic's plugin process after you have substantial skills content.
+
+### GitHub Copilot CLI
+
+Uses the same marketplace manifest as Claude Code:
+
+```bash
+copilot plugin marketplace add maiqd/agent-skills
+copilot plugin install agent-skills@agent-skills
+```
+
+### OpenCode
+
+Add to `opencode.json`:
+
+```json
+{
+  "plugin": ["agent-skills@git+https://github.com/maiqd/agent-skills.git"]
+}
+```
+
+Restart OpenCode. Skills are available via the native `skill` tool.
+
+### Local deploy
+
+For development or platforms without plugin support:
+
+```bash
+npm install
+npm run deploy                              # symlink to all platform paths
+npm run install:agents -- --platform cursor # pick platforms
+```
+
+## How superpowers does it (and how we match)
+
+[superpowers](https://github.com/obra/superpowers) uses a **single plugin repo** plus optional **marketplace repo**:
+
+| Piece | superpowers | this repo |
+|-------|-------------|-----------|
+| Skills at repo root | `skills/` | `skills/` |
+| Subagents | `agents/` | `agents/` |
+| Cursor manifest | `.cursor-plugin/plugin.json` | `.cursor-plugin/plugin.json` |
+| Claude manifest | `.claude-plugin/plugin.json` | `.claude-plugin/plugin.json` |
+| Claude/Copilot marketplace | separate `superpowers-marketplace` repo | `.claude-plugin/marketplace.json` in-repo |
+| Bootstrap skill | `using-superpowers` | `using-agent-skills` |
+| Session hooks | `hooks/` | add when needed |
+
+**Difference:** superpowers also ships session-start hooks so skills auto-trigger from message one. Add `hooks/hooks-cursor.json` and `hooks/hooks.json` when you want that behavior.
 
 ## Repository layout
 
 ```
-cursor-command/
-├── skills/              # Agent skills (one folder per skill, SKILL.md required)
-│   └── <skill-name>/
-│       ├── SKILL.md
-│       ├── scripts/     # optional
-│       ├── references/  # optional
-│       └── assets/      # optional
-├── agents/              # Subagents / custom agents (*.md with YAML frontmatter)
-├── commands/            # Slash commands (flat *.md files)
-├── rules/               # Always-on instructions (Cursor rules, etc.)
-├── hooks/               # Lifecycle hooks
-├── mcp/                 # MCP server configs
-├── install/             # Cross-platform installer (TypeScript)
-└── manifest.json        # Bundle metadata
+agent-skills/
+├── .cursor-plugin/plugin.json    # Cursor marketplace / plugin
+├── .claude-plugin/
+│   ├── plugin.json               # Claude plugin metadata
+│   └── marketplace.json          # Claude + Copilot marketplace catalog
+├── skills/<name>/SKILL.md        # Agent Skills spec
+├── agents/<name>.md              # Subagents
+├── commands/                     # Slash commands
+├── rules/                        # Always-on instructions
+├── hooks/                        # Lifecycle hooks (optional)
+├── mcp/                          # MCP configs
+├── install/                      # Local symlink installer
+├── AGENTS.md                     # Bootstrap pointer
+└── manifest.json                 # Bundle metadata
 ```
 
-### Conventions
-
-| Component | Format | Notes |
-|-----------|--------|-------|
-| Skills | `skills/<name>/SKILL.md` | `name` must match folder; see [agentskills.io](https://agentskills.io/specification) |
-| Agents | `agents/<name>.md` | YAML frontmatter: `name`, `description`, optional `model`, `readonly`, `is_background` |
-| Commands | `commands/<name>.md` | Invoked via `/name` in Claude Code / OpenCode |
-| Rules | `rules/*.md` or `*.mdc` | Project or global rules |
-| Hooks | `hooks/*` | Platform-specific hook configs |
-| MCP | `mcp/*.json` | Server definitions |
-
-Copy `skills/_template/` and `agents/_template.md` when adding new items. Templates are excluded from install by default.
+Copy `skills/_template/` and `agents/_template.md` when adding new items.
 
 ## Install CLI
-
-Requires Node.js 20+.
-
-```bash
-npm install
-```
-
-### Commands
 
 | Command | Description |
 |---------|-------------|
@@ -52,77 +125,30 @@ npm install
 | `npm run install:agents -- [options]` | Full control over install |
 | `npm run deploy:dry-run` | Preview without writing |
 | `npm run platforms` | List platform target paths |
-| `npm run typecheck` | Type-check installer |
-
-### Options (`npm run install:agents -- ...`)
-
-| Flag | Description |
-|------|-------------|
-| `--platform <ids>` | `cursor`, `claude`, `opencode`, `copilot`, `codex`, `agents`, or `all` (comma-separated) |
-| `--global` | Install to home directory (default) |
-| `--project [dir]` | Install into a project (default: cwd) |
-| `--copy` | Copy files instead of symlinking |
-| `--dry-run` | Print actions only |
-| `--include-templates` | Include `_template` skill/agent |
-
-### Examples
 
 ```bash
-# Install everywhere (symlinks to ~/.cursor, ~/.claude, ~/.copilot, etc.)
-npm run deploy
-
-# Cursor + Claude only
-npm run install:agents -- --platform cursor,claude
-
-# Project-scoped install for a repo
-npm run install:agents -- --platform cursor --project ~/code/my-app
-
-# Preview
-npm run install:agents -- --platform all --dry-run
+npm run install:agents -- --platform cursor,claude --dry-run
 ```
-
-### Platform paths
-
-| Platform | Global skills | Global agents |
-|----------|---------------|---------------|
-| Cursor | `~/.cursor/skills/` | `~/.cursor/agents/` |
-| Claude Code | `~/.claude/skills/` | `~/.claude/agents/` |
-| OpenCode | `~/.config/opencode/skills/` | `~/.config/opencode/agents/` |
-| Copilot | `~/.copilot/skills/` | `~/.copilot/agents/*.agent.md` |
-| Codex | `~/.codex/skills/` | `~/.codex/agents/` |
-| Cross-platform | `~/.agents/skills/` | `~/.agents/agents/` |
-
-Project-scoped paths use the same structure under `.cursor/`, `.claude/`, `.github/`, etc. Run `npm run platforms` for the full map.
-
-## Alternative install methods
-
-### npx skills (community CLI)
-
-If you publish this repo, others can install skills with:
-
-```bash
-npx skills add <your-user>/cursor-command
-```
-
-### Manual / git clone
-
-Clone and symlink a component:
-
-```bash
-ln -s "$(pwd)/skills/my-skill" ~/.cursor/skills/my-skill
-```
-
-### Cursor plugin marketplace
-
-For distribution, add a `.cursor-plugin/plugin.json` and publish to the Cursor marketplace (see [superpowers](https://github.com/obra/superpowers) for reference).
 
 ## Workflow
 
-1. Add a skill: copy `skills/_template/` → `skills/my-workflow/`, edit `SKILL.md`.
-2. Add a subagent: copy `agents/_template.md` → `agents/reviewer.md`.
-3. Run `npm run deploy` (or target specific platforms).
-4. Start a new agent session — skills are discovered from `description` frontmatter.
+1. Add a skill: `cp -r skills/_template skills/my-workflow` → edit `SKILL.md`.
+2. Add a subagent: `cp agents/_template.md agents/reviewer.md`.
+3. Install via marketplace command for your harness, or `npm run deploy`.
+4. Start a new agent session.
+
+## Publishing checklist
+
+To get **one-command install like superpowers** on each platform:
+
+| Platform | What you need | Review? |
+|----------|---------------|---------|
+| Cursor public | Submit repo at cursor.com/marketplace/publish | Yes |
+| Claude official | Anthropic curation | Yes |
+| Claude/Copilot self-hosted | Push repo with `.claude-plugin/marketplace.json` | No |
+| OpenCode | `plugin` entry in opencode.json pointing at git URL | No |
+| Local | `npm run deploy` | No |
 
 ## License
 
-MIT (add your license file as needed)
+MIT — see [LICENSE](LICENSE)

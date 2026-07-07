@@ -1,7 +1,7 @@
 {
-  "name": "cursor-command",
+  "name": "agent-skills",
   "version": "0.1.0",
-  "description": "Personal agent toolkit: skills, subagents, rules, and hooks for Cursor, Claude, OpenCode, Copilot, and Codex",
+  "description": "Personal agent toolkit: skills, subagents, rules, and hooks — installable via Cursor, Claude, Copilot, and OpenCode marketplaces",
   "components": {
     "skills": {
       "source": "skills",

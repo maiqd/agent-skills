@@ -1,8 +1,8 @@
 {
-  "name": "cursor-command",
+  "name": "agent-skills",
   "version": "0.1.0",
   "private": true,
-  "description": "Personal agent toolkit: skills, subagents, rules, and hooks for Cursor, Claude, OpenCode, Copilot, and Codex",
+  "description": "Personal agent toolkit — marketplace installable like superpowers",
   "type": "module",
   "scripts": {
     "deploy": "tsx install/cli.ts --platform all --global",
