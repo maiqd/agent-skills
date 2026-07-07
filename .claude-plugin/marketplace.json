@@ -1,0 +1,22 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "maiqd"
+  },
+  "metadata": {
+    "description": "Personal agent toolkit: skills, subagents, and workflows",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/maiqd/agent-skills.git"
+      },
+      "description": "Personal skills, subagents, rules, and hooks for AI coding agents",
+      "version": "0.1.0",
+      "strict": true
+    }
+  ]
+}
