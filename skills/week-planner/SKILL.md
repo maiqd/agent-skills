@@ -22,7 +22,10 @@ If either is missing, follow `references/setup.md`.
 2. Read the calendars you can reach, for the period you are planning. If you can't reach any, ask for the fixed meetings.
 3. Get open tasks for each area from the source named in the settings:
    - A connected tool (Jira, Azure DevOps, Notion): query it.
-   - No connection: ask the user to paste a list or an export. Plan the other areas while you wait.
+   - An exported file: open the newest `tasks-<area>-<date>.csv` in the folder the settings name. Its columns are described in the `task-export` skill. If the file is more than 7 days old, plan from it but ask for a new one. If you can't open the folder, ask the user to attach the file.
+   - Neither: ask the user to paste a list. A partial list is fine.
+
+   Plan the other areas while you wait. If an area has no list, give it empty blocks and let the user fill them.
 4. Say how old your information is. Never present old tasks as this week's work: if a task hasn't been touched for 60 days or is long overdue, list it under "Is this still real?" and leave it out of the plan.
 
 ## Plan the week

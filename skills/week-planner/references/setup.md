@@ -11,7 +11,7 @@ Look at the last two weeks and the next two weeks of the user's calendars first,
 
 | Area | Weekly target | Tasks come from | Best time |
 | --- | --- | --- | --- |
-| <Employer A> | <hours, or a share of work time> | <Jira, Azure DevOps, a Notion database, pasted list> | <times> |
+| <Employer A> | <hours, or a share of work time> | <Jira, Azure DevOps, a Notion database, exported files in a named folder, pasted list> | <times> |
 | <Learning> | <hours> | <page or list> | <times> |
 
 ## Working time
