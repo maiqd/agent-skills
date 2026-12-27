@@ -1,0 +1,21 @@
+{
+  "description": "Reviews the README with the learning-readme skill when coding is done and after a pull request is opened",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/readme-review.mjs"], "timeout": 15 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/readme-review.mjs"], "timeout": 15 }] }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "if": "Bash(gh pr create *)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/readme-review.mjs"], "timeout": 15 }]
+      },
+      {
+        "matcher": "mcp__.*__create_pull_request",
+        "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/readme-review.mjs"], "timeout": 15 }]
+      }
+    ]
+  }
+}
