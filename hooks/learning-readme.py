@@ -26,7 +26,8 @@ Code changed since the last README check: {files}.
 
 If the coding is finished, use the learning-readme skill now, section "After a change", or "Write it from the start" \
 if the README is missing or only says how to run the project. Check that the README still explains how the project \
-works and why, and fix what is wrong or missing. If nothing there needs to change, say so in one line.
+works and why, and fix what is wrong or missing. If nothing there needs to change, say so in one line. If the project \
+has neither CLAUDE.md nor AGENTS.md, add a short CLAUDE.md.
 
 If you are not finished, for example because you are waiting for an answer, just stop. Commit or push only if the user \
 already asked for that.
@@ -35,9 +36,10 @@ The user may read only your last message. So start it with the result of the wor
 that, and put the README after it."""
 
 PULL_REQUEST_MESSAGE = """\
-You opened a pull request. Now use the learning-readme skill, section "Review a pull request": read the full diff \
-against the base branch, check that the README explains what is new and why, and fix the gaps on the same branch. \
-If the user told you to leave the README alone, skip this.
+You opened a pull request. Now use the learning-readme skill, section "Review a pull request", or "Write it from the \
+start" if the README is missing or only says how to run the project. Read the full diff against the base branch, check \
+that the README explains what is new and why, and fix the gaps on the same branch. If the project has neither CLAUDE.md \
+nor AGENTS.md, add a short CLAUDE.md. If the user told you to leave the README alone, skip this.
 
 The user may read only your last message. So start it with the pull request and what it does, and put the README after \
 it."""

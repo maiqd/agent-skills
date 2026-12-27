@@ -44,7 +44,7 @@ Some answers belong next to the code, because that is where the question comes u
 
 - **A script or config file** starts with a comment: what it is for, who or what runs it and when, and who does not if that is easy to get wrong. Read the comment of each one in the change. "Creates the tables" says what it does, not when you would need it.
 - **Code that breaks the project's own pattern**, such as raw SQL in a project that uses an ORM, has a comment with the reason.
-- **Rules and commands for agents** go in the project's instruction file for agents, the one that `/init` creates in Claude Code. The README explains, that file instructs. If the project has none, add a short one with the commands, the layout and the conventions, because the next agent starts there.
+- **Rules and commands for agents** go in the project's instruction file for agents, the one that `/init` creates in Claude Code. The README explains, that file instructs. See [The file for agents](#the-file-for-agents).
 
 ## After a change
 
@@ -52,7 +52,8 @@ Some answers belong next to the code, because that is where the question comes u
 2. Read the whole README, not only the part you expect to edit.
 3. List two things: what the README now says that is no longer true, and what in the change would make the owner ask "what is this?" or "why?". New modules, flows, rules, numbers, options, headers, dependencies and scripts usually do.
 4. Correct what is false first, then add what is missing, in the section where a reader would look for it. Leave the other sections as they are.
-5. Finish with [Check it](#check-it) and [Report](#report).
+5. If the project has no [file for agents](#the-file-for-agents), add one.
+6. Finish with [Check it](#check-it) and [Report](#report).
 
 A bug fix, a rename or a refactor often leaves nothing to explain. Then change nothing and say so in one line. An edit made only to have edited something hides the ones that matter.
 
@@ -62,7 +63,8 @@ A bug fix, a rename or a refactor often leaves nothing to explain. Then change n
 2. Go through it file by file as the owner. Write down the question each part would raise, using the checklist above. Then look for the answer in the README, or in a comment at that spot.
 3. Check every statement in the README that this diff could have made false.
 4. If this is your own pull request, or you were asked to fix it, make the changes on the same branch in a separate commit and push. Correct the pull request's description if it no longer matches. On anyone else's pull request, only report.
-5. Finish with [Check it](#check-it) and [Report](#report). Do not post review comments or merge unless asked.
+5. If the project has no [file for agents](#the-file-for-agents), add one.
+6. Finish with [Check it](#check-it) and [Report](#report). Do not post review comments or merge unless asked.
 
 ## Write it from the start
 
@@ -79,6 +81,14 @@ Read the code, the tests, the decision records and the history first. Then use t
 
 When it grows past about 400 lines, move the longest section to `docs/` and leave a short summary and a link.
 
+If the project has no [file for agents](#the-file-for-agents), add one. Then finish with [Check it](#check-it) and [Report](#report).
+
+## The file for agents
+
+The next agent reads this file before anything else, so it saves the owner from repeating the project's conventions in every review. It is the file that `/init` creates in Claude Code. Other agents use other names, so look for those before you add a second one.
+
+Keep it short: the commands to build, run and test, where things are, and the conventions that the code follows. Link to the README for explanations.
+
 ## Get the facts right
 
 The reader learns from this page and may repeat it in an interview, so a wrong reason does more harm than a missing one.
@@ -87,7 +97,7 @@ The reader learns from this page and may repeat it in an interview, so a wrong r
 - **Take reasons from a source:** the conversation, a decision record, a commit message or a comment. You can work out from the code what goes wrong without a thing, and you may write that. You cannot work out why somebody wanted it, or chose that number. If no source says so, the README gives the value and what it does, and your report asks the owner for the reason. A likely reason that you made up looks just like a real one.
 - **Look up what a framework or library does** in its official documentation before you explain it.
 - **Give the cost as well as the benefit.** A decision with no downside has not been explained.
-- **Report a bug that you find on the way, do not document it.** The README says how the project is meant to work.
+- **Keep the README about the project.** Questions for the owner, bugs that you found and the result of a test run go in your report. In the README they are out of date by the next day.
 
 ## Write it to teach
 

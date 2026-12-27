@@ -31,6 +31,8 @@ flowchart TD
     fix --> done
 ```
 
+If the project has no `CLAUDE.md` or `AGENTS.md`, the agent also adds a short `CLAUDE.md`, because the next agent starts from that file.
+
 The hook only asks. It cannot tell whether a README explains something well, so the agent judges that, and you still judge the result in the pull request.
 
 **What counts as a change.** Code that is not committed, or that was committed in this session, in a state that the hook has not asked about yet:
