@@ -13,9 +13,11 @@ The owner reads the README to catch up on code that an agent wrote, and to learn
 
 | Situation | Do |
 |---|---|
+| There is no README, or it only says how to install or run the project, whatever brought you here | [Write it from the start](#write-it-from-the-start) |
 | Code was just written or changed | [After a change](#after-a-change) |
 | A pull request was just opened, or you are asked to review the README | [Review a pull request](#review-a-pull-request) |
-| There is no README, or it only says how to install | [Write it from the start](#write-it-from-the-start) |
+
+Look at the README before you pick. One new section in a README that never says what the project is for still teaches nobody the project.
 
 If the project belongs to someone else, such as an open source project or an employer, report the gaps and change nothing unless the user asks.
 
@@ -82,7 +84,7 @@ When it grows past about 400 lines, move the longest section to `docs/` and leav
 The reader learns from this page and may repeat it in an interview, so a wrong reason does more harm than a missing one.
 
 - **Take names, numbers and defaults from the code as it is now**, not from memory or an old document.
-- **Take reasons from a source:** the conversation, a decision record, a commit message or a comment. If there is none, the README says what the thing does, and your report asks the owner for the reason. Do not make up a likely one, because it looks just like a real one.
+- **Take reasons from a source:** the conversation, a decision record, a commit message or a comment. You can work out from the code what goes wrong without a thing, and you may write that. You cannot work out why somebody wanted it, or chose that number. If no source says so, the README gives the value and what it does, and your report asks the owner for the reason. A likely reason that you made up looks just like a real one.
 - **Look up what a framework or library does** in its official documentation before you explain it.
 - **Give the cost as well as the benefit.** A decision with no downside has not been explained.
 - **Report a bug that you find on the way, do not document it.** The README says how the project is meant to work.
@@ -115,6 +117,7 @@ Draw what has an order, a choice or several parts talking to each other. Use a t
 
 - Go through [What a reader asks](#what-a-reader-asks) once more, row by row. For each row, the README has the answer or the project has nothing to say. Rows about options and tests are the easiest to answer only in part.
 - Compare every number, option, name and command you wrote with the code.
+- Find each "because", "so that" and "why" that you wrote, and name its source to yourself. Take out the ones without a source, and ask about them in the report.
 - Run the commands you added or changed, if that is safe.
 - Render every diagram you added or changed, for example with `npx -y @mermaid-js/mermaid-cli`. If you cannot, say so.
 - Follow the links and section anchors.
@@ -122,7 +125,7 @@ Draw what has an order, a choice or several parts talking to each other. Use a t
 
 ## Report
 
-If you did other work first, such as a feature, start your last message with the result of that, because the owner may read nothing else. Then say in a few lines:
+The owner may read only your last message. If you did other work first, such as a feature, start with the result of that work: what changed, whether the tests pass, and what the owner must know. Repeat it even if you said it before the README check. Then say in a few lines:
 
 - what the README explains now that it did not before
 - which questions only the owner can answer, such as a reason you could not find
