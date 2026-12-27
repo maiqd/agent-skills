@@ -103,8 +103,10 @@ Or search "agent-skills" in Customize → Plugins.
 
 ```bash
 /plugin marketplace add maiqd/agent-skills
-/plugin install agent-skills@agent-skills
+/plugin install agent-skills@maiqd
 ```
+
+The part after `@` is the name of the marketplace. It is `maiqd` because Claude Code keeps the name `agent-skills` for Anthropic's own marketplace and [refuses it from anyone else](https://code.claude.com/docs/en/plugins/marketplace-reference#reserved-names).
 
 **Official Anthropic marketplace** (requires curation by Anthropic):
 
@@ -120,7 +122,7 @@ Uses the same marketplace manifest as Claude Code:
 
 ```bash
 copilot plugin marketplace add maiqd/agent-skills
-copilot plugin install agent-skills@agent-skills
+copilot plugin install agent-skills@maiqd
 ```
 
 ### OpenCode
