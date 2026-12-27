@@ -1,0 +1,54 @@
+{
+  "description": "Checks that the README still teaches the project, when coding is done and after a pull request opens",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/learning-readme.py", "start"],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(gh *)",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/learning-readme.py", "pull-request"],
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*create_pull_request$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/learning-readme.py", "pull-request"],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/learning-readme.py", "stop"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

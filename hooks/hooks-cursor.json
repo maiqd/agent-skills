@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "command": "python3 \"${CURSOR_PLUGIN_ROOT}/hooks/learning-readme.py\" start" }
+    ],
+    "postToolUse": [
+      { "command": "python3 \"${CURSOR_PLUGIN_ROOT}/hooks/learning-readme.py\" pull-request" }
+    ],
+    "stop": [
+      { "command": "python3 \"${CURSOR_PLUGIN_ROOT}/hooks/learning-readme.py\" stop", "loop_limit": 1 }
+    ]
+  }
+}
