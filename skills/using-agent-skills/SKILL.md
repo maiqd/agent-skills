@@ -18,6 +18,10 @@ description: Use when starting any conversation - establishes how to find and us
 | Copilot CLI | `skill` tool; skills from installed plugin |
 | OpenCode | Native `skill` tool |
 
+## Always
+
+Use `learning-readme` when coding is finished, and again after you open a pull request. In Claude Code and Cursor a hook reminds you. Elsewhere nothing does, so remember it yourself.
+
 ## Priority
 
 1. User's explicit instructions (highest)
