@@ -22,6 +22,8 @@ description: Use when starting any conversation - establishes how to find and us
 
 Use `learning-readme` when coding is finished, and again after you open a pull request. In Claude Code and Cursor a hook reminds you. Elsewhere nothing does, so remember it yourself.
 
+Use `app-case-study` in a project that has `docs/build-log.md`, when a design decision was made, reversed or measured, something broke, or a version was deployed. The same hook reminds you after code changes and after a pull request opens. It cannot see a deploy or an outage.
+
 ## Priority
 
 1. User's explicit instructions (highest)
