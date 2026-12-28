@@ -10,6 +10,7 @@ Built on the [Agent Skills](https://agentskills.io/specification) open standard.
 |---|---|
 | [project-hub](skills/project-hub/SKILL.md) | Running a project from one Notion page: roadmap, PRD, decisions, tasks |
 | [learning-readme](skills/learning-readme/SKILL.md) | Keeping a README that you can learn the project from. [A hook asks for it](#how-the-readme-check-works) when coding is done and after a pull request opens |
+| [app-case-study](skills/app-case-study/SKILL.md) | Recording how an app was built, and turning it into a "Design X" system design answer. [How it works](#how-an-app-becomes-a-case-study) |
 | [using-agent-skills](skills/using-agent-skills/SKILL.md) | Telling an agent how to find the other skills |
 
 ## How the README check works
@@ -68,6 +69,37 @@ The code is [`hooks/learning-readme.py`](hooks/learning-readme.py). `hooks.json`
 | Other agents, and `npm run deploy` | They get the skill without the hook. [using-agent-skills](skills/using-agent-skills/SKILL.md) tells them to use it |
 
 Start a new session after installing. To turn it off in one repository, run `git config learning-readme.hook false` there.
+
+## How an app becomes a case study
+
+An app that you built yourself is a strong answer to "Design X" in a system design interview, because you can say what you tried, what broke and what it cost. The code does not show those things, and after a month nobody remembers them. So they are written down while the app is built, and turned into a case study later.
+
+```mermaid
+flowchart TD
+    ask["You ask to record an app"] --> start["The agent adds docs/build-log.md, filled from the app's history"]
+    start --> work["You and agents work on the app"]
+    work --> hook["Code changed or a pull request opened: the hook mentions the log"]
+    hook --> worth{"Was a decision made, reversed or measured, or did something break?"}
+    worth -->|no| work
+    worth -->|yes| entry["The agent adds a short dated entry"]
+    entry --> work
+    entry --> study["You ask for the case study"]
+    study --> sources["The agent reads the log, decision records, code and pull requests"]
+    sources --> text["Case study in the order of an interview answer, and questions only you can answer"]
+```
+
+**To start,** say "record this app for a system design case study" in the app's repository. **To write it up,** say "write the case study".
+
+| Decision | Main reason | Cost |
+|---|---|---|
+| A log while building, and the case study later | The history shows what changed, but not what was tried and dropped before a commit | A few lines of writing for each important event |
+| The log is a file in the app's repository | It changes in the same pull request as the code, and any agent can write it without a sign-in | Decision records may be elsewhere, so the log links to them |
+| The file `docs/build-log.md` is the switch | You choose which apps are worth it, and the hook stays quiet in the others | Each app has to be started once |
+| The existing hook asks, not a second one | You get one reminder at the end of a turn, not two | Turning off the README check turns this off too |
+| The case study always has the same sections | You practise one order of answer for every app | A section can feel forced for a small app, so an empty one is left out |
+| Reasons that nobody recorded become questions to you | You will say this in an interview, so a made-up reason is worse than a gap | You have to answer a few questions |
+
+The hook only notices code and pull requests. After a deploy, an outage or a restored backup, tell the agent to add it.
 
 ## Quickstart
 
@@ -159,9 +191,9 @@ npm run install:agents -- --platform cursor # pick platforms
 | Claude manifest | `.claude-plugin/plugin.json` | `.claude-plugin/plugin.json` |
 | Claude/Copilot marketplace | separate `superpowers-marketplace` repo | `.claude-plugin/marketplace.json` in-repo |
 | Bootstrap skill | `using-superpowers` | `using-agent-skills` |
-| Hooks | `hooks/`, at the start of a session | `hooks/`, for the [README check](#how-the-readme-check-works) |
+| Hooks | `hooks/`, at the start of a session | `hooks/`, for the [README check](#how-the-readme-check-works) and the [build log](#how-an-app-becomes-a-case-study) |
 
-**Difference:** superpowers uses its hook to make every skill trigger from the first message. This repo has one hook, for one skill.
+**Difference:** superpowers uses its hook to make every skill trigger from the first message. This repo has one hook, for the README check and the build log.
 
 ## Repository layout
 
@@ -175,7 +207,7 @@ agent-skills/
 ├── agents/<name>.md              # Subagents
 ├── commands/                     # Slash commands
 ├── rules/                        # Always-on instructions
-├── hooks/                        # The README check, for Claude Code and Cursor
+├── hooks/                        # The README check and build log reminder, for Claude Code and Cursor
 ├── tests/                        # Tests of the hook
 ├── mcp/                          # MCP configs
 ├── install/                      # Local symlink installer

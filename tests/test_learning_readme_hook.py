@@ -241,6 +241,26 @@ class LearningReadmeHook(unittest.TestCase):
             with self.subTest(command):
                 self.assertIsNone(self.hook("pull-request", tool_name="Bash", tool_input={"command": command}))
 
+    # When a project keeps a build log
+
+    def test_asks_for_the_build_log_only_where_there_is_one(self):
+        second = self.new_repo("second")
+        self.write("docs/build-log.md", "# Build log", repo=second)
+        self.commit(repo=second, when="2020-01-01T00:00:00")
+        self.hook("start", cwd=str(self.folder))
+        self.write("app.py", "print(2)")
+        message = self.hook("stop", cwd=str(self.folder))["hookSpecificOutput"]["additionalContext"]
+        self.assertNotIn("app-case-study", message)
+        self.write("app.py", "print(2)", repo=second)
+        message = self.hook("stop", cwd=str(self.folder))["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("app-case-study skill", message)
+        self.assertIn("keeps a build log: " + str(second / "docs/build-log.md") + ".", message)
+
+    def test_asks_for_the_build_log_when_a_pull_request_opens(self):
+        self.assertNotIn("app-case-study", self.hook("pull-request", **OPENED)["hookSpecificOutput"]["additionalContext"])
+        self.write("docs/build-log.md", "# Build log")
+        self.assertIn("app-case-study", self.hook("pull-request", **OPENED)["hookSpecificOutput"]["additionalContext"])
+
     # Cursor sends and expects other names
 
     def test_speaks_the_language_of_cursor(self):

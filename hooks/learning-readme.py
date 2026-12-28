@@ -2,6 +2,7 @@
 """Asks the agent to use the learning-readme skill when it has finished coding, or has opened a pull request.
 
 Run by the agent's own program, never by hand: hooks.json for Claude Code, hooks-cursor.json for Cursor.
+In a project that has docs/build-log.md it also asks for the app-case-study skill.
 The README explains the flow. The first argument says what happened:
 
   start          A session started. Remembers which files were already changed, so that old work is not asked about.
@@ -43,6 +44,13 @@ nor AGENTS.md, add a short CLAUDE.md. If the user told you to leave the README a
 
 The user may read only your last message. So start it with the pull request and what it does, and put the README after \
 it."""
+
+# Added to both messages when a project keeps a build log. The file is the switch, so other projects never see this.
+BUILD_LOG = "docs/build-log.md"
+BUILD_LOG_MESSAGE = """
+
+This project keeps a build log: {logs}. If a design decision was made, reversed or measured, or something broke, also \
+use the app-case-study skill, section "Add an entry". If nothing like that happened, leave the log alone."""
 
 # Changing these does not count as coding.
 DOCUMENTS = {".md", ".mdx", ".markdown", ".rst", ".txt", ".adoc", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"}
@@ -170,6 +178,11 @@ def is_waiting(event):
     return bool(helpers) or event.get("permission_mode") == "plan" or event.get("status") in ("aborted", "error")
 
 
+def about_build_logs(repos):
+    logs = [os.path.join(repo, BUILD_LOG) for repo in repos if os.path.isfile(os.path.join(repo, BUILD_LOG))]
+    return BUILD_LOG_MESSAGE.format(logs=", ".join(logs)) if logs else ""
+
+
 def context_for_claude(event_name, message):
     return {"hookSpecificOutput": {"hookEventName": event_name, "additionalContext": message}}
 
@@ -187,21 +200,22 @@ def main():
     if happened == "start" and not notes.is_new:
         return None  # resumed or compacted: what was noted before still holds
 
-    changed = [path for repo in repositories(event) for path in notes.see(repo)]
+    changes = {repo: notes.see(repo) for repo in repositories(event)}
+    changed = [path for paths in changes.values() for path in paths]
     answer = None
     if happened == "start":
         notes.delete_old()
     elif happened == "pull-request":
         notes.reviewing = True
-        answer = ({"additional_context": PULL_REQUEST_MESSAGE} if in_cursor else
-                  context_for_claude("PostToolUse", PULL_REQUEST_MESSAGE))
+        message = PULL_REQUEST_MESSAGE + about_build_logs(changes)
+        answer = {"additional_context": message} if in_cursor else context_for_claude("PostToolUse", message)
     else:
         # The turn that this script asked for ends here. Asking again would never stop.
         asked_already = event.get("stop_hook_active") or event.get("loop_count") or notes.reviewing
         notes.reviewing = False
         if changed and not asked_already:
             files = ", ".join(changed[:8]) + (" and {} more".format(len(changed) - 8) if len(changed) > 8 else "")
-            message = STOP_MESSAGE.format(files=files)
+            message = STOP_MESSAGE.format(files=files) + about_build_logs(repo for repo in changes if changes[repo])
             answer = {"followup_message": message} if in_cursor else context_for_claude("Stop", message)
     notes.save()
     return answer
