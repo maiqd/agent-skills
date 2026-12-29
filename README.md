@@ -11,6 +11,7 @@ Built on the [Agent Skills](https://agentskills.io/specification) open standard.
 | [project-hub](skills/project-hub/SKILL.md) | Running a project from one Notion page: roadmap, PRD, decisions, tasks |
 | [learning-readme](skills/learning-readme/SKILL.md) | Keeping a README that you can learn the project from. [A hook asks for it](#how-the-readme-check-works) when coding is done and after a pull request opens |
 | [app-case-study](skills/app-case-study/SKILL.md) | Recording how an app was built, and turning it into a "Design X" system design answer. [How it works](#how-an-app-becomes-a-case-study) |
+| [natural-vietnamese](skills/natural-vietnamese/SKILL.md) | Writing Vietnamese that does not sound translated, with a separate check, also over many pages |
 | [using-agent-skills](skills/using-agent-skills/SKILL.md) | Telling an agent how to find the other skills |
 
 ## How the README check works
